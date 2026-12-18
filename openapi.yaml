@@ -1,0 +1,96 @@
+
+openapi: '3.1.0'
+
+info:
+  title: Mercury Product API
+  version: '1.0.0'
+  description: >
+    Mercury Product API provides structured product information
+    through UPC lookups and product searches.
+
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local development server
+
+tags:
+  - name: Products
+    description: Product lookup and search operations
+
+paths:
+  /api/v1/products:
+    get:
+      operationId: getAllProducts
+      tags:
+        - Products
+      summary: Get all products
+      responses:
+        '200':
+          description: Successfully retrieved products
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  products:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+
+  /api/v1/products/{upc}:
+    get:
+      operationId: getProductByUpc
+      tags:
+        - Products
+      summary: Get a product by UPC
+      parameters:
+        - name: upc
+          in: path
+          required: true
+          description: Product UPC barcode
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Product:
+      type: object
+      required:
+        - upc
+        - name
+        - brand
+        - category
+      properties:
+        upc:
+          type: string
+          example: '012345678905'
+        name:
+          type: string
+          example: Example Chocolate Bar
+        brand:
+          type: string
+          example: Example Foods
+        category:
+          type: string
+          example: Snacks
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Product not found
