@@ -1,7 +1,6 @@
 
 const express = require("express");
 const app = express();
-const PORT = 8080;
 
 app.use(express.json());
 
@@ -17,6 +16,8 @@ app.get("/", (req, res) => {
     });
 });
 
-app.listen(PORT, "127.0.0.1", () => {
-    console.log(`Mercury running at http://127.0.0.1:${PORT}`);
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Mercury running on port ${PORT}`);
 });
