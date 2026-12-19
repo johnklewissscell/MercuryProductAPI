@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard — Mercury</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .dashboard {
+            padding: 65px 0 100px;
+        }
+
+        .dashboard-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 50px;
+        }
+
+        .dashboard-heading h1 {
+            font-size: 43px;
+            font-weight: 500;
+            letter-spacing: -2px;
+            margin-top: 20px;
+        }
+
+        .dashboard-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .dashboard-status {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: #39704c;
+            background: #e0ebe1;
+            padding: 9px 12px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .dashboard-card {
+            border: 1px solid var(--border);
+            padding: 25px;
+            background: var(--surface);
+        }
+
+        .dashboard-card-label {
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .dashboard-card h2 {
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: -1.5px;
+            margin: 25px 0 8px;
+        }
+
+        .dashboard-card p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .dashboard-section {
+            margin-top: 55px;
+        }
+
+        .dashboard-section h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-panel {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 28px;
+        }
+
+        .dashboard-panel p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .key-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .key-display {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            font-family: var(--mono);
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .dashboard-button {
+            border: 1px solid var(--text);
+            background: var(--text);
+            color: white;
+            padding: 13px 18px;
+            font-family: var(--sans);
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dashboard-button:hover {
+            background: var(--blue);
+        }
+
+        .dashboard-button.secondary {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .dashboard-button.secondary:hover {
+            background: var(--text);
+            color: white;
+        }
+
+        .usage-bar {
+            height: 6px;
+            background: var(--border);
+            margin: 22px 0 12px;
+        }
+
+        .usage-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--blue);
+        }
+
+        .usage-details {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .account-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 22px;
+        }
+
+        .account-details span {
+            display: block;
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--muted);
+            margin-bottom: 9px;
+        }
+
+        .account-details strong {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .dashboard-footer {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 750px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .key-row {
+                flex-direction: column;
+            }
+
+            .account-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="/" class="brand">mercury<span>.</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/docs">Documentation</a>
+        </nav>
+
+        <a href="/docs" class="nav-cta">API reference ↗</a>
+    </div>
+</header>
+
+<main class="container dashboard">
+
+    <div class="dashboard-heading">
+        <div>
+            <span class="eyebrow">CUSTOMER PORTAL / OVERVIEW</span>
+            <h1>Dashboard.</h1>
+            <p>Manage your Mercury API account and usage.</p>
+        </div>
+
+        <span class="dashboard-status">● ACCOUNT ACTIVE</span>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <span class="dashboard-card-label">CURRENT PLAN</span>
+            <h2 id="plan">—</h2>
+            <p>Your current subscription tier.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span class="dashboard-card-label">MONTHLY REQUESTS</span>
+            <h2 id="requests">—</h2>
+            <p>Requests used this month.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span class="dashboard-card-label">REQUEST LIMIT</span>
+            <h2 id="limit">—</h2>
+            <p>Your monthly request allowance.</p>
+        </div>
+
+    </div>
+
+    <section class="dashboard-section">
+        <h2>API key</h2>
+
+        <div class="dashboard-panel">
+            <p>
+                Your API key identifies your account when making
+                requests to Mercury. Keep it private.
+            </p>
+
+            <div class="key-row">
+                <div class="key-display" id="apiKey">
+                    API key will appear here after login.
+                </div>
+
+                <button class="dashboard-button secondary" id="copyKey">
+                    Copy key
+                </button>
+            </div>
+
+            <p style="margin-top: 15px;">
+                API keys are displayed only when securely provided
+                during account setup or key generation.
+            </p>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Usage</h2>
+
+        <div class="dashboard-panel">
+            <div class="usage-details">
+                <span>MONTHLY USAGE</span>
+                <span id="usagePercentage">—</span>
+            </div>
+
+            <div class="usage-bar">
+                <div class="usage-fill" id="usageFill"></div>
+            </div>
+
+            <div class="usage-details">
+                <span id="usageUsed">0 requests</span>
+                <span id="usageTotal">0 requests available</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Account information</h2>
+
+        <div class="dashboard-panel">
+            <div class="account-details">
+                <div>
+                    <span>ACCOUNT NAME</span>
+                    <strong id="accountName">—</strong>
+                </div>
+
+                <div>
+                    <span>EMAIL ADDRESS</span>
+                    <strong id="accountEmail">—</strong>
+                </div>
+
+                <div>
+                    <span>ACCOUNT STATUS</span>
+                    <strong id="accountStatus">—</strong>
+                </div>
+
+                <div>
+                    <span>SUBSCRIPTION</span>
+                    <strong id="subscription">—</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Developer resources</h2>
+
+        <div class="dashboard-panel">
+            <p>
+                Learn how to authenticate requests, search products,
+                and integrate Mercury into your application.
+            </p>
+
+            <a href="/docs" class="dashboard-button" style="display:inline-block;margin-top:20px;">
+                Read documentation ↗
+            </a>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <span>MERCURY / CUSTOMER PORTAL</span>
+        <span>© 2026 MERCURY</span>
+    </footer>
+
+</main>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

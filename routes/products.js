@@ -1,11 +1,11 @@
 
 const express = require("express");
 const router = express.Router();
+const customerAuth = require("../middleware/customerAuth");
 
 const HEADERS = {
     "User-Agent": "MercuryProductAPI/1.0 (johnklewisss@gmail.com)"
 };
-const authenticate = require("../middleware/auth");
 
 // Standardize product information
 function formatProduct(p) {
@@ -46,7 +46,7 @@ function formatProduct(p) {
 
 // SEARCH OpenFoodFacts by brand or category
 // SEARCH Open Food Facts using Search-a-licious
-router.get("/search", authenticate, async (req, res) => {
+router.get("/search", customerAuth, async (req, res) => {
     try {
         const brand = (req.query.brand || "").trim();
         const category = (req.query.category || "").trim();

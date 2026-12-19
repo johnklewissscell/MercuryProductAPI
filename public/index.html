@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mercury — Product Data API</title>
+    <meta name="description" content="A straightforward product data API for developers and businesses.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="/" class="brand">mercury<span>.</span></a>
+
+        <nav>
+            <a href="#product">Product</a>
+            <a href="#documentation">Documentation</a>
+            <a href="#pricing">Pricing</a>
+        </nav>
+
+        <a href="#pricing" class="nav-cta">Get access ↗</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero container">
+        <div class="hero-meta">
+            <span>INDEPENDENT SOFTWARE</span>
+            <span>PRODUCT DATA INFRASTRUCTURE</span>
+        </div>
+
+        <div class="hero-content">
+            <h1>Product information,<br>made accessible.</h1>
+
+            <div class="hero-description">
+                <p>
+                    Mercury provides a straightforward API for accessing
+                    structured product information. Built for developers
+                    who need reliable data without unnecessary complexity.
+                </p>
+
+                <a href="#documentation" class="text-link">
+                    Explore the API <span>↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-bottom">
+            <span>01 / PRODUCT DATA</span>
+            <span>BUILT FOR DEVELOPERS</span>
+            <span>EST. 2026</span>
+        </div>
+    </section>
+
+    <section class="product-section" id="product">
+        <div class="container">
+            <div class="section-top">
+                <span class="eyebrow">01 — THE PRODUCT</span>
+                <span class="section-index">M / 001</span>
+            </div>
+
+            <div class="product-grid">
+                <div>
+                    <h2>A simple interface<br>for product data.</h2>
+                </div>
+
+                <div class="product-copy">
+                    <p>
+                        Search for products by brand or category and receive
+                        structured information through a single endpoint.
+                    </p>
+
+                    <p>
+                        Mercury is designed to make product data easier
+                        to integrate into applications, retail systems,
+                        and other software.
+                    </p>
+                </div>
+            </div>
+
+            <div class="api-example">
+                <div class="api-example-header">
+                    <span>EXAMPLE RESPONSE</span>
+                    <span>JSON</span>
+                </div>
+
+                <pre><code>{
+  "source": "Open Food Facts",
+  "count": 1,
+  "results": [
+    {
+      "upc": "041196910000",
+      "name": "Example Product",
+      "brand": "Example Brand",
+      "category": "Food",
+      "quantity": "500 g"
+    }
+  ]
+}</code></pre>
+
+                <div class="api-example-footer">
+                    <span>STRUCTURED PRODUCT INFORMATION</span>
+                    <span>API V1</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section">
+        <div class="container">
+            <div class="section-top">
+                <span class="eyebrow">02 — CAPABILITIES</span>
+            </div>
+
+            <div class="details-grid">
+                <article>
+                    <span class="detail-number">01</span>
+                    <h3>Product search</h3>
+                    <p>Search product information using brand and category parameters.</p>
+                </article>
+
+                <article>
+                    <span class="detail-number">02</span>
+                    <h3>Structured output</h3>
+                    <p>Receive consistent JSON responses designed for easy integration.</p>
+                </article>
+
+                <article>
+                    <span class="detail-number">03</span>
+                    <h3>API access</h3>
+                    <p>Individual API keys, request tracking, and plan-based usage limits.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-top">
+                <span class="eyebrow">03 — PRICING</span>
+                <span class="section-index">ACCESS PLANS</span>
+            </div>
+
+            <h2>Simple, predictable pricing.</h2>
+
+            <div class="pricing-grid">
+                <article class="price-card">
+                    <span class="plan-name">01 / FREE</span>
+                    <h3>$0 <small>/ month</small></h3>
+                    <p>For testing and personal projects.</p>
+                    <div class="plan-requests">100 requests / month</div>
+                    <a href="mailto:hello@mercuryapi.com">Get started ↗</a>
+                </article>
+
+                <article class="price-card">
+                    <span class="plan-name">02 / STARTER</span>
+                    <h3>$9 <small>/ month</small></h3>
+                    <p>For independent developers.</p>
+                    <div class="plan-requests">5,000 requests / month</div>
+                    <a href="mailto:hello@mercuryapi.com">Get started ↗</a>
+                </article>
+
+                <article class="price-card">
+                    <span class="plan-name">03 / BUSINESS</span>
+                    <h3>$29 <small>/ month</small></h3>
+                    <p>For growing applications.</p>
+                    <div class="plan-requests">50,000 requests / month</div>
+                    <a href="mailto:hello@mercuryapi.com">Contact us ↗</a>
+                </article>
+            </div>
+
+            <p class="pricing-note">
+                Proposed plans and pricing. Commercial availability to be announced.
+            </p>
+        </div>
+    </section>
+
+    <section class="documentation-section" id="documentation">
+        <div class="container documentation-content">
+            <div>
+                <span class="eyebrow">04 — DOCUMENTATION</span>
+                <h2>Build with Mercury.</h2>
+                <p>
+                    Find endpoint information and learn how to integrate
+                    Mercury into your application.
+                </p>
+            </div>
+
+            <a href="/api/v1/products" class="documentation-link">
+                View API endpoint ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="/" class="brand">mercury<span>.</span></a>
+        <span>PRODUCT DATA INFRASTRUCTURE</span>
+        <span>© 2026 MERCURY</span>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

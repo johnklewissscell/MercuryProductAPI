@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Documentation — Mercury</title>
+    <meta name="description" content="Mercury Product API documentation.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 80px;
+            padding-top: 65px;
+            padding-bottom: 100px;
+        }
+
+        .docs-sidebar {
+            border-right: 1px solid var(--border);
+            padding-right: 25px;
+        }
+
+        .docs-sidebar h4 {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .docs-sidebar a {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .docs-sidebar a:hover {
+            color: var(--blue);
+        }
+
+        .docs-content {
+            max-width: 760px;
+        }
+
+        .docs-content h1 {
+            font-size: 48px;
+            letter-spacing: -2.5px;
+            font-weight: 500;
+            margin: 25px 0;
+        }
+
+        .docs-content h2 {
+            font-size: 25px;
+            font-weight: 500;
+            letter-spacing: -1px;
+            margin: 65px 0 18px;
+        }
+
+        .docs-content h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 30px 0 12px;
+        }
+
+        .docs-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .docs-content code {
+            font-family: var(--mono);
+            font-size: 11px;
+        }
+
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            margin: 25px 0;
+            background: var(--surface);
+        }
+
+        .method {
+            background: #dce9df;
+            color: #285d3c;
+            padding: 6px 9px;
+            font-family: var(--mono);
+            font-size: 10px;
+        }
+
+        .endpoint code {
+            overflow-wrap: anywhere;
+        }
+
+        .docs-code {
+            background: #17232d;
+            color: #e7e9e7;
+            padding: 23px;
+            margin: 20px 0;
+            overflow-x: auto;
+            line-height: 1.9;
+            font-size: 11px;
+        }
+
+        .docs-note {
+            border-left: 2px solid var(--blue);
+            padding: 15px 20px;
+            background: var(--surface);
+            margin: 25px 0;
+        }
+
+        .docs-note p {
+            margin: 0;
+        }
+
+        .docs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+
+        .docs-table th,
+        .docs-table td {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 10px;
+            text-align: left;
+        }
+
+        .docs-table th {
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .docs-table td {
+            color: var(--muted);
+        }
+
+        .docs-table code {
+            color: var(--text);
+        }
+
+        .docs-footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 9px;
+        }
+
+        @media (max-width: 750px) {
+            .docs-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .docs-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 20px;
+            }
+
+            .docs-sidebar a {
+                display: inline-block;
+                margin-right: 15px;
+            }
+
+            .docs-content h1 {
+                font-size: 39px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="/" class="brand">mercury<span>.</span></a>
+
+        <nav>
+            <a href="/#product">Product</a>
+            <a href="/docs">Documentation</a>
+            <a href="/#pricing">Pricing</a>
+        </nav>
+
+        <a href="/#pricing" class="nav-cta">Get access ↗</a>
+    </div>
+</header>
+
+<main class="container docs-layout">
+
+    <aside class="docs-sidebar">
+        <h4>GETTING STARTED</h4>
+        <a href="#introduction">Introduction</a>
+        <a href="#authentication">Authentication</a>
+
+        <h4 style="margin-top: 35px;">API REFERENCE</h4>
+        <a href="#search">Product search</a>
+        <a href="#parameters">Query parameters</a>
+        <a href="#responses">Responses</a>
+        <a href="#errors">Errors</a>
+        <a href="#limits">Usage limits</a>
+    </aside>
+
+    <div class="docs-content">
+
+        <span class="eyebrow">MERCURY API / VERSION 1</span>
+
+        <h1>Documentation.</h1>
+
+        <p>
+            Everything you need to integrate Mercury into your application.
+            This reference covers authentication, product search,
+            response formats, and usage limits.
+        </p>
+
+        <div class="docs-note">
+            <p>
+                Mercury API base URL:
+                <code>https://YOUR-RENDER-DOMAIN</code>
+                <br>
+                Replace this placeholder with your actual deployed Render URL.
+            </p>
+        </div>
+
+        <section id="introduction">
+            <h2>Introduction</h2>
+
+            <p>
+                Mercury is a product information API that provides
+                structured product data through HTTP requests.
+            </p>
+
+            <p>
+                Responses are returned in JSON format and can be
+                integrated into web applications, retail software,
+                and other services.
+            </p>
+        </section>
+
+        <section id="authentication">
+            <h2>Authentication</h2>
+
+            <p>
+                Every protected request must include a valid customer
+                API key in the request headers.
+            </p>
+
+            <div class="docs-code"><code>x-api-key: YOUR_API_KEY</code></div>
+
+            <p>
+                API keys are generated when a customer account is created.
+                Keep your key private and do not expose it in public
+                frontend code or source repositories.
+            </p>
+        </section>
+
+        <section id="search">
+            <h2>Product search</h2>
+
+            <p>
+                Search the product database using a brand, category,
+                or combination of both.
+            </p>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/v1/products/search</code>
+            </div>
+
+            <h3>Example request</h3>
+
+            <div class="docs-code"><code>curl -X GET "https://YOUR-RENDER-DOMAIN/api/v1/products/search?brand=Coca-Cola&page=1&page_size=20" \
+-H "x-api-key: YOUR_API_KEY"</code></div>
+        </section>
+
+        <section id="parameters">
+            <h2>Query parameters</h2>
+
+            <p>
+                The search endpoint accepts the following parameters.
+            </p>
+
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>PARAMETER</th>
+                        <th>TYPE</th>
+                        <th>DESCRIPTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>brand</code></td>
+                        <td>String</td>
+                        <td>Brand to search for.</td>
+                    </tr>
+                    <tr>
+                        <td><code>category</code></td>
+                        <td>String</td>
+                        <td>Product category to search.</td>
+                    </tr>
+                    <tr>
+                        <td><code>page</code></td>
+                        <td>Integer</td>
+                        <td>Results page. Defaults to 1.</td>
+                    </tr>
+                    <tr>
+                        <td><code>page_size</code></td>
+                        <td>Integer</td>
+                        <td>Results per page. Defaults to 20; maximum 50.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="docs-note">
+                <p>
+                    At least one of <code>brand</code> or
+                    <code>category</code> must be provided.
+                </p>
+            </div>
+        </section>
+
+        <section id="responses">
+            <h2>Responses</h2>
+
+            <p>
+                Successful searches return product information and
+                pagination metadata.
+            </p>
+
+            <div class="docs-code"><code>{
+  "source": "Open Food Facts",
+  "count": 100,
+  "page": 1,
+  "page_size": 20,
+  "page_count": 5,
+  "results": [
+    {
+      "upc": "123456789012",
+      "name": "Example Product",
+      "brand": "Example Brand",
+      "category": "Example Category",
+      "quantity": "500 g",
+      "image": null,
+      "ingredients": null,
+      "nutrition": null
+    }
+  ]
+}</code></div>
+
+            <p>
+                The example above illustrates the response structure.
+                Actual results depend on the upstream product database.
+            </p>
+        </section>
+
+        <section id="errors">
+            <h2>Errors</h2>
+
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>STATUS</th>
+                        <th>MEANING</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>400</code></td>
+                        <td>Missing brand or category.</td>
+                    </tr>
+                    <tr>
+                        <td><code>401</code></td>
+                        <td>API key required.</td>
+                    </tr>
+                    <tr>
+                        <td><code>403</code></td>
+                        <td>Invalid API key or inactive account.</td>
+                    </tr>
+                    <tr>
+                        <td><code>429</code></td>
+                        <td>Request limit exceeded.</td>
+                    </tr>
+                    <tr>
+                        <td><code>502</code></td>
+                        <td>Product database unavailable or search failed.</td>
+                    </tr>
+                    <tr>
+                        <td><code>500</code></td>
+                        <td>Internal authentication error.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="limits">
+            <h2>Usage limits</h2>
+
+            <p>
+                Mercury currently applies monthly request quotas and
+                per-minute rate limits based on customer plans.
+            </p>
+
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>PLAN</th>
+                        <th>MONTHLY REQUESTS</th>
+                        <th>REQUESTS / MINUTE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Free</td>
+                        <td>100</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>Starter</td>
+                        <td>5,000</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>Business</td>
+                        <td>50,000</td>
+                        <td>120</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Limits are enforced by Mercury's customer authentication
+                middleware. Plan availability and commercial terms
+                will be confirmed separately.
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="docs-footer">
+    <div class="container">
+        MERCURY PRODUCT API — DOCUMENTATION / 2026
+    </div>
+</footer>
+
+</body>
+</html>

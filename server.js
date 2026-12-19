@@ -1,15 +1,36 @@
+
 require("dotenv").config();
 require("./config/firebase");
+
 const express = require("express");
+const path = require("path");
+
 const app = express();
+
+const customerRoutes = require("./routes/customers");
+const productRoutes = require("./routes/products");
 
 app.use(express.json());
 
-const productRoutes = require("./routes/products");
-console.log("Mercury product routes loaded");
+// API routes
+app.use("/api/v1/customers", customerRoutes);
 app.use("/api/v1/products", productRoutes);
 
+// Website files
+app.use(express.static(path.join(__dirname, "public")));
+
+// Homepage
 app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+// Documentation
+app.get("/docs", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "docs.html"));
+});
+
+// API status
+app.get("/status", (req, res) => {
     res.json({
         name: "Mercury Product API",
         version: "1.0.0",
