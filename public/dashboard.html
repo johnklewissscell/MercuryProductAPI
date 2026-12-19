@@ -226,6 +226,7 @@
         </nav>
 
         <a href="/docs" class="nav-cta">API reference ↗</a>
+        <button id="logoutButton" class="logout-button" onclick="window.location.href='/login.html'">Sign out</button>
     </div>
 </header>
 
@@ -286,6 +287,10 @@
                 API keys are displayed only when securely provided
                 during account setup or key generation.
             </p>
+            <button id="rotateKey" class="logout-button">
+    Generate new API key
+</button>
+<p id="keyMessage"></p>
         </div>
     </section>
 
@@ -306,6 +311,10 @@
                 <span id="usageUsed">0 requests</span>
                 <span id="usageTotal">0 requests available</span>
             </div>
+            <div class="dashboard-stat">
+    <span>REMAINING REQUESTS</span>
+    <strong id="remaining">—</strong>
+</div>
         </div>
     </section>
 

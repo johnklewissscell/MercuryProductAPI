@@ -9,8 +9,10 @@ const app = express();
 
 const customerRoutes = require("./routes/customers");
 const productRoutes = require("./routes/products");
+const cookieParser = require("cookie-parser");
 
 app.use(express.json());
+app.use(cookieParser());
 
 // API routes
 app.use("/api/v1/customers", customerRoutes);
@@ -27,6 +29,10 @@ app.get("/", (req, res) => {
 // Documentation
 app.get("/docs", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "docs.html"));
+});
+
+app.get("/dashboard", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "dashboard.html"));
 });
 
 // API status

@@ -92,14 +92,25 @@ router.get("/search", customerAuth, async (req, res) => {
         const data = await response.json();
         const hits = data.hits || [];
 
-        res.json({
-            source: "Open Food Facts",
-            count: data.count || 0,
-            page: data.page || page,
-            page_size: data.page_size || pageSize,
-            page_count: data.page_count || 0,
-            results: hits.map(formatProduct)
-        });
+        
+res.json({
+    source: {
+        name: "Open Food Facts",
+        website: "https://world.openfoodfacts.org/",
+        databaseLicense: "Open Database License (ODbL)",
+        databaseLicenseUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
+        contentsLicense: "Database Contents License (DBCL)",
+        contentsLicenseUrl: "https://opendatacommons.org/licenses/dbcl/1-0/",
+        imageLicense: "Creative Commons Attribution ShareAlike (CC BY-SA)",
+        imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    count: data.count || 0,
+    page: data.page || page,
+    page_size: data.page_size || pageSize,
+    page_count: data.page_count || 0,
+    results: hits.map(formatProduct)
+});
+
 
     } catch (error) {
         console.error("Mercury Search Error:", error);
