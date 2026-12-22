@@ -17,132 +17,148 @@ document.addEventListener("DOMContentLoaded", async () => {
         remaining: document.getElementById("remaining")
     };
 
+    const logoutButton = document.getElementById("logoutButton");
+    const rotateButton = document.getElementById("rotateKey");
+    const keyMessage = document.getElementById("keyMessage");
+
+    let keyReadyToCopy = false;
+    let newKey = "";
+
+    async function copyKey() {
+        if (!newKey) return;
+
+        try {
+            await navigator.clipboard.writeText(newKey);
+            keyMessage.textContent = "API key copied successfully.";
+            keyMessage.style.color = "#39704c";
+        } catch {
+            keyMessage.textContent =
+                "Copy unavailable. Select and copy the displayed key manually.";
+            keyMessage.style.color = "#a13c35";
+        }
+    }
+
     try {
         const response = await fetch("/api/v1/customers/me", {
             credentials: "same-origin"
         });
 
+        if (response.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
+
         if (!response.ok) {
-    const error = await response.text();
-    console.error("Dashboard authentication failed:", response.status, error);
-    elements.accountName.textContent = "Login required (" + response.status + ")";
-    return;
-}
+            throw new Error("Unable to load account.");
+        }
 
         const customer = await response.json();
 
-        elements.plan.textContent = customer.plan;
+        elements.plan.textContent = customer.plan.toUpperCase();
         elements.requests.textContent = customer.requests.toLocaleString();
         elements.limit.textContent = customer.limit.toLocaleString();
         elements.remaining.textContent = customer.remaining.toLocaleString();
+
         elements.accountName.textContent = customer.name;
         elements.accountEmail.textContent = customer.email;
         elements.accountStatus.textContent = customer.status;
         elements.subscription.textContent = customer.plan.toUpperCase();
 
-        const percentage = Math.min(
-            100,
-            (customer.requests / customer.limit) * 100
-        );
-
         elements.usagePercentage.textContent =
-            `${percentage.toFixed(1)}%`;
+            `${customer.usagePercentage.toFixed(1)}%`;
 
-        elements.usageFill.style.width = `${percentage}%`;
+        elements.usageFill.style.width =
+            `${customer.usagePercentage}%`;
+
         elements.usageUsed.textContent =
-            customer.requests.toLocaleString();
+            `${customer.requests.toLocaleString()} requests`;
+
         elements.usageTotal.textContent =
-            customer.limit.toLocaleString();
+            `${customer.limit.toLocaleString()} requests`;
 
         elements.apiKey.textContent =
-            "API key is shown once during registration. Store it securely.";
+            "API key is shown once during registration or generation.";
 
         elements.copyKey.disabled = true;
-        elements.copyKey.textContent = "Unavailable";
 
     } catch (error) {
         console.error("Dashboard error:", error);
-        elements.accountName.textContent =
-            "Unable to load account";
+        elements.accountName.textContent = "Unable to load account";
     }
-    const logoutButton = document.getElementById("logoutButton");
 
-logoutButton.addEventListener("click", async () => {
-    logoutButton.disabled = true;
-    logoutButton.textContent = "Signing out...";
+    elements.copyKey.addEventListener("click", copyKey);
 
-    try {
-        const response = await fetch("/api/v1/customers/logout", {
-            method: "POST",
-            credentials: "same-origin"
-        });
+    logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Signing out...";
 
-        if (!response.ok) {
-            throw new Error("Logout failed");
-        }
+        try {
+            const response = await fetch("/api/v1/customers/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
 
-        window.location.href = "/login.html";
-
-    } catch (error) {
-        console.error(error);
-        logoutButton.disabled = false;
-        logoutButton.textContent = "Sign out";
-        alert("Unable to sign out. Please try again.");
-    }
-});
-
-const rotateButton = document.getElementById("rotateKey");
-const keyMessage = document.getElementById("keyMessage");
-
-rotateButton.addEventListener("click", async () => {
-    const confirmed = confirm(
-        "Generate a new API key? Your existing key will stop working immediately."
-    );
-
-    if (!confirmed) return;
-
-    rotateButton.disabled = true;
-    rotateButton.textContent = "Generating...";
-
-    try {
-        const response = await fetch("/api/v1/customers/rotate-key", {
-            method: "POST",
-            credentials: "same-origin"
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Rotation failed");
-        }
-
-        const newKey = data.apiKey;
-
-        elements.apiKey.textContent = newKey;
-
-        keyMessage.textContent =
-            "New key generated. Copy it and store it securely.";
-
-        keyMessage.style.color = "#244e70";
-
-        rotateButton.textContent = "Copy new API key";
-
-        rotateButton.onclick = async () => {
-            try {
-                await navigator.clipboard.writeText(newKey);
-                keyMessage.textContent = "API key copied.";
-            } catch {
-                keyMessage.textContent = "Select and copy the key manually.";
+            if (!response.ok) {
+                throw new Error("Logout failed");
             }
-        };
 
-    } catch (error) {
-        keyMessage.textContent = error.message;
-        keyMessage.style.color = "#a13c35";
-        rotateButton.textContent = "Generate new API key";
-    }
+            window.location.href = "/login.html";
 
-    rotateButton.disabled = false;
-});
+        } catch (error) {
+            console.error(error);
+            logoutButton.disabled = false;
+            logoutButton.textContent = "Sign out";
+            alert("Unable to sign out. Please try again.");
+        }
+    });
 
+    rotateButton.addEventListener("click", async () => {
+        if (keyReadyToCopy) {
+            await copyKey();
+            return;
+        }
+
+        const confirmed = confirm(
+            "Generate a new API key? Your existing key will stop working immediately."
+        );
+
+        if (!confirmed) return;
+
+        rotateButton.disabled = true;
+        rotateButton.textContent = "Generating...";
+
+        try {
+            const response = await fetch("/api/v1/customers/rotate-key", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Rotation failed");
+            }
+
+            newKey = data.apiKey;
+            keyReadyToCopy = true;
+
+            elements.apiKey.textContent = newKey;
+            elements.copyKey.disabled = false;
+
+            keyMessage.textContent =
+                "New key generated. Copy it and store it securely.";
+
+            keyMessage.style.color = "#244e70";
+
+            rotateButton.textContent = "Copy new API key";
+
+        } catch (error) {
+            keyMessage.textContent = error.message;
+            keyMessage.style.color = "#a13c35";
+            rotateButton.textContent = "Generate new API key";
+
+        } finally {
+            rotateButton.disabled = false;
+        }
+    });
 });

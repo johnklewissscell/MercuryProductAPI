@@ -9,7 +9,14 @@ const app = express();
 
 const customerRoutes = require("./routes/customers");
 const productRoutes = require("./routes/products");
+const billingRoutes = require("./routes/billing");
 const cookieParser = require("cookie-parser");
+
+// Stripe webhook must receive the raw request body
+app.use(
+    "/api/v1/billing/webhook",
+    express.raw({ type: "application/json" })
+);
 
 app.use(express.json());
 app.use(cookieParser());
@@ -17,6 +24,7 @@ app.use(cookieParser());
 // API routes
 app.use("/api/v1/customers", customerRoutes);
 app.use("/api/v1/products", productRoutes);
+app.use("/api/v1/billing", billingRoutes);
 
 // Website files
 app.use(express.static(path.join(__dirname, "public")));
