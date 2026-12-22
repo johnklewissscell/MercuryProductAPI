@@ -216,6 +216,7 @@
         <a href="#responses">Responses</a>
         <a href="#errors">Errors</a>
         <a href="#limits">Usage limits</a>
+        <a href="#data-sources">Data sources & licensing</a>
     </aside>
 
     <div class="docs-content">
@@ -346,7 +347,16 @@
             </p>
 
             <div class="docs-code"><code>{
-  "source": "Open Food Facts",
+ "source": {
+    "name": "Open Food Facts",
+    "website": "https://world.openfoodfacts.org/",
+    "databaseLicense": "Open Database License (ODbL)",
+    "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "contentsLicense": "Database Contents License (DBCL)",
+    "contentsLicenseUrl": "https://opendatacommons.org/licenses/dbcl/1-0/",
+    "imageLicense": "Creative Commons Attribution ShareAlike (CC BY-SA)",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+},
   "count": 100,
   "page": 1,
   "page_size": 20,
@@ -451,6 +461,79 @@
                 will be confirmed separately.
             </p>
         </section>
+
+<section id="data-sources">
+    <h2>Data sources & licensing</h2>
+
+    <p>
+        Mercury uses Open Food Facts as its product information
+        provider. Product information is retrieved through the
+        Open Food Facts API and returned to Mercury customers.
+    </p>
+
+    <div class="docs-note">
+        <p>
+            Product data provided through Mercury originates from
+            <a href="https://world.openfoodfacts.org/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open Food Facts
+            </a>.
+            Open Food Facts is an independent, community-contributed
+            product database.
+        </p>
+    </div>
+
+    <h3>Database licensing</h3>
+
+    <p>
+        The Open Food Facts database is made available under the
+        Open Database License (ODbL). Database contents are also
+        subject to the applicable Database Contents License (DbCL).
+    </p>
+
+    <p>
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Open Database License (ODbL)
+        </a>
+        <br>
+        <a href="https://opendatacommons.org/licenses/dbcl/1-0/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Database Contents License (DbCL)
+        </a>
+    </p>
+
+    <h3>Product images</h3>
+
+    <p>
+        Product images may be subject to separate Creative Commons
+        Attribution-ShareAlike licensing requirements. Customers
+        displaying product images are responsible for respecting
+        the applicable image licenses and attribution requirements.
+    </p>
+
+    <p>
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Creative Commons Attribution-ShareAlike 3.0
+        </a>
+    </p>
+
+    <h3>Data accuracy</h3>
+
+    <p>
+        Product information is community-contributed and may be
+        incomplete, outdated, or inaccurate. Mercury does not
+        independently verify every product record. Customers
+        should verify important product information with the
+        manufacturer.
+    </p>
+</section>
+
 
     </div>
 

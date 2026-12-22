@@ -102,6 +102,7 @@ res.json({
         contentsLicense: "Database Contents License (DBCL)",
         contentsLicenseUrl: "https://opendatacommons.org/licenses/dbcl/1-0/",
         imageLicense: "Creative Commons Attribution ShareAlike (CC BY-SA)",
+        disclaimer: "Product information is community-contributed and may be incomplete, outdated, or inaccurate. Verify important product information with the manufacturer.",
         imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     count: data.count || 0,
