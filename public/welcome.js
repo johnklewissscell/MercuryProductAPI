@@ -6,6 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyButton = document.getElementById("copyKey");
     const message = document.getElementById("message");
 
+    // Preserve the selected subscription plan
+    const selectedPlan = sessionStorage.getItem("mercurySelectedPlan");
+    const loginLink = document.querySelector('a[href="/login.html"]');
+
+    if (loginLink && ["starter", "business"].includes(selectedPlan)) {
+        loginLink.href = `/login.html?plan=${selectedPlan}`;
+    }
+
     if (!apiKey) {
         keyElement.textContent = "No API key available.";
         copyButton.disabled = true;
@@ -20,7 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
             message.textContent = "API key copied.";
             message.style.color = "#244e70";
         } catch {
-            message.textContent = "Unable to copy. Select and copy the key manually.";
+            message.textContent =
+                "Unable to copy. Select and copy the key manually.";
         }
     });
 });

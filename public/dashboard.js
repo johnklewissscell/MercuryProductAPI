@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         usagePercentage: document.getElementById("usagePercentage"),
         usageFill: document.getElementById("usageFill"),
         usageUsed: document.getElementById("usageUsed"),
+        cancelSubscription: document.getElementById("cancelSubscription"),
+subscriptionMessage: document.getElementById("subscriptionMessage"),
         usageTotal: document.getElementById("usageTotal"),
         copyKey: document.getElementById("copyKey"),
         remaining: document.getElementById("remaining")
@@ -54,6 +56,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const customer = await response.json();
 
+        const isPaid = customer.plan !== "free";
+
+elements.cancelSubscription.hidden = !isPaid;
+
+if (isPaid && customer.cancelAtPeriodEnd) {
+    const date = customer.cancelAt
+        ? new Date(customer.cancelAt).toLocaleDateString()
+        : "the end of your billing period";
+
+    elements.cancelSubscription.disabled = true;
+    elements.cancelSubscription.textContent = "Cancellation scheduled";
+
+    elements.subscriptionMessage.textContent =
+        `Your subscription will end on ${date}. Your paid access remains active until then.`;
+
+} else if (isPaid) {
+    elements.subscriptionMessage.textContent =
+        "Your subscription is active. You can cancel at the end of your billing period.";
+}
         elements.plan.textContent = customer.plan.toUpperCase();
         elements.requests.textContent = customer.requests.toLocaleString();
         elements.limit.textContent = customer.limit.toLocaleString();
@@ -161,4 +182,41 @@ document.addEventListener("DOMContentLoaded", async () => {
             rotateButton.disabled = false;
         }
     });
+    elements.cancelSubscription.addEventListener("click", async () => {
+    const confirmed = confirm(
+        "Are you sure you want to cancel? Your paid access will remain active until the end of your billing period."
+    );
+
+    if (!confirmed) return;
+
+    elements.cancelSubscription.disabled = true;
+    elements.cancelSubscription.textContent = "Processing...";
+
+    try {
+        const response = await fetch("/api/v1/billing/cancel", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Cancellation failed.");
+        }
+
+        const date = data.cancelAt
+            ? new Date(data.cancelAt * 1000).toLocaleDateString()
+            : "the end of your billing period";
+
+        elements.cancelSubscription.textContent = "Cancellation scheduled";
+
+        elements.subscriptionMessage.textContent =
+            `Your subscription will end on ${date}. Your paid access remains active until then.`;
+
+    } catch (error) {
+        elements.cancelSubscription.disabled = false;
+        elements.cancelSubscription.textContent = "Cancel subscription";
+        elements.subscriptionMessage.textContent = error.message;
+    }
+});
 });

@@ -91,9 +91,15 @@ router.post("/", authenticateAdmin, async (req, res) => {
         const customerRef = db.collection("customers").doc();
 
         await customerRef.set({
-            name,
-            email: email.toLowerCase().trim(),
-            plan,
+    name,
+    email: email.toLowerCase().trim(),
+    plan,
+    subscriptionStatus: "none",
+    stripeCustomerId: null,
+    stripeSubscriptionId: null,
+    subscriptionUpdatedAt: null,
+    lastStripeEventCreated: 0,
+    apiKeyHash: keyHash,
             apiKeyHash: keyHash,
             requests: 0,
             usageMonth: new Date().toISOString().slice(0, 7),
@@ -169,11 +175,16 @@ router.post("/register", async (req, res) => {
         const customerRef = db.collection("customers").doc();
 
         await customerRef.set({
-            name: name.trim(),
-            email: normalizedEmail,
-            passwordHash,
-            plan: "free",
-            apiKeyHash,
+    name: name.trim(),
+    email: normalizedEmail,
+    passwordHash,
+    plan: "free",
+    subscriptionStatus: "none",
+    stripeCustomerId: null,
+    stripeSubscriptionId: null,
+    subscriptionUpdatedAt: null,
+    lastStripeEventCreated: 0,
+    apiKeyHash,
             requests: 0,
             usageMonth: new Date().toISOString().slice(0, 7),
             createdAt: new Date().toISOString(),
@@ -293,6 +304,9 @@ router.get("/me", authenticateSession, async (req, res) => {
         res.json({
     name: customer.name,
     email: customer.email,
+    subscriptionStatus: customer.subscriptionStatus || "none",
+cancelAtPeriodEnd: customer.cancelAtPeriodEnd === true,
+cancelAt: customer.cancelAt || null,
     plan: customer.plan,
     requests,
     limit,
