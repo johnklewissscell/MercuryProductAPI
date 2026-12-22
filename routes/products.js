@@ -7,6 +7,16 @@ const HEADERS = {
     "User-Agent": "MercuryProductAPI/1.0 (johnklewisss@gmail.com)"
 };
 
+// Cache configuration
+const searchCache = new Map();
+const CACHE_DURATION = 5 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 500;
+
+// Upstream rate limit: 10 requests per minute
+const upstreamRequests = [];
+const UPSTREAM_LIMIT = 10;
+const UPSTREAM_WINDOW = 60 * 1000;
+
 // Standardize product information
 function formatProduct(p) {
     const clean = value => {
@@ -44,8 +54,6 @@ function formatProduct(p) {
     };
 }
 
-// SEARCH OpenFoodFacts by brand or category
-// SEARCH Open Food Facts using Search-a-licious
 router.get("/search", customerAuth, async (req, res) => {
     try {
         const brand = (req.query.brand || "").trim();
@@ -62,6 +70,40 @@ router.get("/search", customerAuth, async (req, res) => {
                 error: "Provide a brand or category"
             });
         }
+
+        const cacheKey =
+            `${brand.toLowerCase()}|${category.toLowerCase()}|${page}|${pageSize}`;
+
+        // Return cached result if still valid
+        const cached = searchCache.get(cacheKey);
+
+        if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+            return res.json(cached.data);
+        }
+
+        // Remove expired cache entry
+        if (cached) {
+            searchCache.delete(cacheKey);
+        }
+
+        // Clean expired upstream request timestamps
+        const now = Date.now();
+
+        while (
+            upstreamRequests.length &&
+            now - upstreamRequests[0] >= UPSTREAM_WINDOW
+        ) {
+            upstreamRequests.shift();
+        }
+
+        // Protect Open Food Facts from excessive requests
+        if (upstreamRequests.length >= UPSTREAM_LIMIT) {
+            return res.status(429).json({
+                error: "Product search temporarily rate limited. Please try again shortly."
+            });
+        }
+
+        upstreamRequests.push(now);
 
         const params = new URLSearchParams({
             q: [brand, category].filter(Boolean).join(" "),
@@ -92,31 +134,45 @@ router.get("/search", customerAuth, async (req, res) => {
         const data = await response.json();
         const hits = data.hits || [];
 
-        
-res.json({
-    source: {
-        name: "Open Food Facts",
-        website: "https://world.openfoodfacts.org/",
-        databaseLicense: "Open Database License (ODbL)",
-        databaseLicenseUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
-        contentsLicense: "Database Contents License (DBCL)",
-        contentsLicenseUrl: "https://opendatacommons.org/licenses/dbcl/1-0/",
-        imageLicense: "Creative Commons Attribution ShareAlike (CC BY-SA)",
-        disclaimer: "Product information is community-contributed and may be incomplete, outdated, or inaccurate. Verify important product information with the manufacturer.",
-        imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    count: data.count || 0,
-    page: data.page || page,
-    page_size: data.page_size || pageSize,
-    page_count: data.page_count || 0,
-    results: hits.map(formatProduct)
-});
+        const responseData = {
+            source: {
+                name: "Open Food Facts",
+                website: "https://world.openfoodfacts.org/",
+                databaseLicense: "Open Database License (ODbL)",
+                databaseLicenseUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
+                contentsLicense: "Database Contents License (DBCL)",
+                contentsLicenseUrl: "https://opendatacommons.org/licenses/dbcl/1-0/",
+                imageLicense: "Creative Commons Attribution ShareAlike (CC BY-SA)",
+                disclaimer: "Product information is community-contributed and may be incomplete, outdated, or inaccurate. Verify important product information with the manufacturer.",
+                imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            count: data.count || 0,
+            page: data.page || page,
+            page_size: data.page_size || pageSize,
+            page_count: data.page_count || 0,
+            results: hits.map(formatProduct)
+        };
 
+        // Keep cache within its size limit
+        if (
+            searchCache.size >= MAX_CACHE_ENTRIES &&
+            !searchCache.has(cacheKey)
+        ) {
+            const oldestKey = searchCache.keys().next().value;
+            searchCache.delete(oldestKey);
+        }
+
+        searchCache.set(cacheKey, {
+            timestamp: Date.now(),
+            data: responseData
+        });
+
+        return res.json(responseData);
 
     } catch (error) {
         console.error("Mercury Search Error:", error);
 
-        res.status(502).json({
+        return res.status(502).json({
             error: "Unable to search products"
         });
     }
